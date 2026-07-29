@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atualidades Hoje</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Atualidades Hoje</h1>
+  <p>Notícias e tendências do mundo em tempo real</p>
+</header>
+
+<nav>
+  <a href="#" class="nav-link active" data-target="all">Home</a>
+  <a href="#" class="nav-link" data-target="tecnologia">Tecnologia</a>
+  <a href="#" class="nav-link" data-target="politica">Política</a>
+  <a href="#" class="nav-link" data-target="ciencia">Ciência</a>
+  <a href="#" class="nav-link" data-target="esportes">Esportes</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h2>O mundo está mudando rápido</h2>
+    <p>Veja as principais notícias e tendências da atualidade em um só lugar.</p>
+  </div>
+</section>
+
+<section class="news">
+
+  <div class="card tecnologia">
+    <img src="https://picsum.photos/400/250?1">
+    <h3>Inteligência Artificial cresce no mercado global</h3>
+    <p>Empresas estão adotando IA para automatizar processos e aumentar produtividade.</p>
+  </div>
+
+  <div class="card tecnologia">
+    <img src="https://picsum.photos/400/250?4">
+    <h3>Mercado de trabalho digital cresce</h3>
+    <p>Profissões ligadas à tecnologia continuam em alta no mundo todo.</p>
+  </div>
+
+  <div class="card politica">
+    <img src="https://picsum.photos/400/250?2">
+    <h3>Crise climática preocupa especialistas</h3>
+    <p>Eventos extremos aumentam e alertam para mudanças urgentes no planeta.</p>
+  </div>
+
+  <div class="card politica">
+    <img src="https://picsum.photos/400/250?6">
+    <h3>Redes sociais influenciam decisões globais</h3>
+    <p>Plataformas digitais moldam opinião pública e política mundial.</p>
+  </div>
+
+  <div class="card ciencia">
+    <img src="https://picsum.photos/400/250?3">
+    <h3>Avanços na exploração espacial</h3>
+    <p>Novas missões prometem levar humanos de volta à Lua e além.</p>
+  </div>
+
+  <div class="card esportes">
+    <img src="https://picsum.photos/400/250?5">
+    <h3>Esportes e tecnologia se unem</h3>
+    <p>Uso de dados e IA melhora desempenho de atletas profissionais.</p>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 Atualidades Hoje - Todos os direitos reservados</p>
+</footer>
+
+<script>
+  const links = document.querySelectorAll('.nav-link');
+  const cards = document.querySelectorAll('.card');
+
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault(); // Evita que a página recarregue ao clicar
+      
+      // Remove a marcação azul de todos os links e coloca no que foi clicado
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      const categoria = link.getAttribute('data-target');
+
+      cards.forEach(card => {
+        // Se for 'all' (Home), mostra tudo. Se não, mostra só a categoria clicada.
+        if (categoria === 'all' || card.classList.contains(categoria)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
