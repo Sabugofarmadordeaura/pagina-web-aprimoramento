@@ -171,11 +171,12 @@
   const articleContent = document.getElementById('article-content');
   const backBtn = document.getElementById('back-btn');
 
-  // 1. FILTRAR CATEGORIAS
+  // 1. FILTRAR POR CATEGORIAS (MENU)
   links.forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       
+      // Garante que o modo de leitura fecha se mudares de categoria
       articleView.classList.add('hidden');
       newsGrid.classList.remove('hidden');
       heroBanner.classList.remove('hidden');
@@ -195,7 +196,7 @@
     });
   });
 
-  // 2. ABRIR NOTÍCIA
+  // 2. ABRIR PÁGINA DA NOTÍCIA AO CLICAR NO CARD
   cards.forEach(card => {
     card.addEventListener('click', () => {
       const titulo = card.querySelector('h3').innerText;
